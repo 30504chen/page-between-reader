@@ -209,12 +209,16 @@ python C:\Users\e2253\AppData\Local\Temp\opencode\no_cache_server.py "C:\path\to
 
 ## 4. 部署
 
-這是純靜態網站，沒有後端、沒有建置步驟。將整個 `book-reader-pwa/` 目錄上傳即可。
+這是純靜態網站，沒有後端、沒有建置步驟。將整個專案根目錄上傳即可。
+
+目前部署位置：
+
+- 網站：<https://30504chen.github.io/page-between-reader/>
+- 原始碼：<https://github.com/30504chen/page-between-reader>
 
 ### GitHub Pages
 
 ```powershell
-cd book-reader-pwa
 git init
 git add .
 git commit -m "Page Between reader PWA"
@@ -232,7 +236,7 @@ git push -u origin main
 ### Netlify / Vercel / Cloudflare Pages
 
 - Build command：留空
-- Output directory：`book-reader-pwa`（或把該目錄當成專案根目錄）
+- Output directory：專案根目錄
 - 不需要環境變數
 
 ### 部署注意事項
@@ -241,7 +245,7 @@ git push -u origin main
 2. 若使用 CDN，請不要長期快取 `sw.js`；建議 `Cache-Control: no-cache`。
 3. 每次修改 JS / CSS / HTML 後，請同步更新 `sw.js` 的 `CACHE_VERSION`，例如：
    ```js
-   const CACHE_VERSION = 'page-between-v1.1.2';
+   const CACHE_VERSION = 'page-between-v1.1.3';
    ```
    並更新 `js/app.js` 的 `APP_VERSION` 與畫面版本字串。
 4. `vendor/` 必須一起部署，否則 PDF / EPUB / OpenCC 會失效。
