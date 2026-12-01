@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "頁間 · 離線閱讀",
+  "short_name": "頁間",
+  "description": "在本機解析 PDF、EPUB、TXT 的離線閱讀器：自動繁化、英文分段翻譯、章節抽屜、字體調整與書籍筆記。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f5efe3",
+  "theme_color": "#2f6b57",
+  "categories": ["books", "education", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "我的書架",
+      "short_name": "書架",
+      "description": "回到頁間書架",
+      "url": "./?source=shortcut",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

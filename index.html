@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2f6b57">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="頁間是一款在本機解析 PDF、EPUB、TXT 的離線閱讀器：自動繁化、英文分段翻譯、章節抽屜、字體調整與書籍筆記。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="頁間">
+  <meta name="format-detection" content="telephone=no">
+  <title>頁間 · 離線閱讀</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-theme="paper">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5a2.5 2.5 0 0 0 2.5-2.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 7.1 7.1M6.3 18A4 4 0 0 1 7 10"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 9c1.4 3 4.1 5.3 7 6.2M12 5c-.7 3.8-3.3 7.4-7 9"/><path d="m13 20 4-10 4 10M14.5 16h5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 16v4M17 18h4"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <!-- ================= 書架 ================= -->
+    <section id="library-screen" class="screen library-screen" aria-label="書架">
+      <header class="library-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">頁</span>
+          <div class="brand-copy">
+            <h1>頁間</h1>
+            <p>離線書房</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="install-btn" class="pill-btn install-btn hidden" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-install"></use></svg>
+            <span>安裝</span>
+          </button>
+          <button id="settings-btn" class="icon-btn" type="button" aria-label="設定">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="library-main" class="library-main">
+        <section id="import-card" class="import-card" aria-labelledby="import-card-title">
+          <div class="import-card-top">
+            <span class="kicker">你的下一本書</span>
+            <span class="privacy-badge">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              本機處理
+            </span>
+          </div>
+          <h2 id="import-card-title">把書帶在身邊，<br><em>離線也能讀。</em></h2>
+          <p class="import-lede">PDF、EPUB、TXT 直接在手機解析。不上傳伺服器，翻頁不等待。</p>
+
+          <div class="mode-block">
+            <span id="default-mode-label" class="field-label">英文書處理方式</span>
+            <div id="default-translation-mode" class="segmented" role="radiogroup" aria-labelledby="default-mode-label">
+              <button type="button" data-value="zh" class="is-active" role="radio" aria-checked="true">純繁中</button>
+              <button type="button" data-value="bilingual" role="radio" aria-checked="false">英中對照</button>
+              <button type="button" data-value="original" role="radio" aria-checked="false">保留原文</button>
+            </div>
+          </div>
+
+          <button class="primary-btn import-trigger" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            匯入電子書
+          </button>
+          <div class="format-row" aria-label="支援格式">
+            <span>PDF</span><span>EPUB</span><span>TXT</span><span class="format-note">檔案不離身</span>
+          </div>
+        </section>
+
+        <div class="shelf-head">
+          <h2>我的書架</h2>
+          <span id="book-count" class="shelf-count">0 本</span>
+        </div>
+        <div id="book-list" class="book-list" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-mark" aria-hidden="true">
+            <svg class="icon"><use href="#i-book"></use></svg>
+          </div>
+          <h3>書架還是空的</h3>
+          <p>從手機選一本書，幾秒後就能在這裡離線閱讀。</p>
+        </div>
+      </main>
+
+      <div class="library-dock">
+        <button class="primary-btn import-trigger" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          匯入電子書
+        </button>
+      </div>
+      <input id="file-input" type="file" accept=".pdf,.epub,.txt,.md,application/pdf,application/epub+zip,text/plain,text/markdown" hidden>
+    </section>
+
+    <!-- ================= 閱讀器 ================= -->
+    <section id="reader-screen" class="screen reader-screen hidden" aria-label="閱讀器">
+      <header class="reader-header">
+        <button id="reader-back" class="icon-btn" type="button" aria-label="回到書架">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <div class="reader-heading">
+          <span id="reader-book-title" class="reader-book-title"></span>
+          <span id="reader-section-label" class="reader-section-label"></span>
+        </div>
+        <span id="reader-percent" class="reader-percent" aria-label="閱讀進度">0%</span>
+      </header>
+      <div class="reader-progress" aria-hidden="true"><span id="reader-progress-bar"></span></div>
+
+      <main id="reader-scroll" class="reader-scroll">
+        <article id="reader-article" class="reader-article"></article>
+      </main>
+
+      <nav class="reader-dock" aria-label="閱讀控制">
+        <button class="dock-btn" type="button" data-action="toc" aria-label="開啟目錄">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <span>目錄</span>
+        </button>
+        <button id="dock-prev" class="dock-btn" type="button" data-action="prev" aria-label="上一節">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+          <span>上一節</span>
+        </button>
+        <button class="dock-btn dock-btn-type" type="button" data-action="font" aria-label="Aa 字體設定">
+          <span class="aa-mark" aria-hidden="true">Aa</span>
+          <span>字體</span>
+        </button>
+        <button id="dock-next" class="dock-btn" type="button" data-action="next" aria-label="下一節">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          <span>下一節</span>
+        </button>
+        <button id="dock-notes" class="dock-btn" type="button" data-action="notes" aria-label="開啟筆記">
+          <span class="dock-icon-wrap">
+            <svg class="icon" aria-hidden="true"><use href="#i-note"></use></svg>
+            <span id="notes-dot" class="dock-dot hidden" aria-hidden="true"></span>
+          </span>
+          <span>筆記</span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- ================= 目錄抽屜 ================= -->
+  <div id="drawer-root" class="overlay hidden" data-overlay="drawer">
+    <div class="scrim" data-close="drawer"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer-header">
+        <div class="drawer-heading">
+          <span class="eyebrow">目錄</span>
+          <h2 id="drawer-title">章節</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="drawer" aria-label="關閉目錄">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="drawer-summary">
+        <span id="drawer-progress" class="drawer-progress">0 / 0</span>
+        <span id="drawer-note-count" class="drawer-note-count">0 則筆記</span>
+      </div>
+      <div id="toc-list" class="toc-list"></div>
+      <footer class="drawer-footer">
+        <button class="secondary-btn" type="button" data-close="drawer">回到閱讀</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ================= 字體面板 ================= -->
+  <div id="font-root" class="overlay hidden" data-overlay="font">
+    <div class="scrim" data-close="font"></div>
+    <section class="sheet font-sheet" role="dialog" aria-modal="true" aria-labelledby="font-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-header">
+        <div>
+          <span class="eyebrow">閱讀設定</span>
+          <h2 id="font-title">讓眼睛舒服一點</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="font" aria-label="關閉字體設定">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="sheet-body font-body">
+        <div class="font-preview" aria-hidden="true">
+          <p id="font-preview">山川異域，風月同天。<br>翻一頁，世界就安靜一點。</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>字體大小</span>
+            <output id="font-size-output" for="font-size-range">19 px</output>
+          </div>
+          <div class="size-control">
+            <button id="font-minus" class="step-btn" type="button" aria-label="A− 縮小字體">A−</button>
+            <input id="font-size-range" class="range" type="range" min="15" max="32" step="1" value="19" aria-label="字體大小">
+            <button id="font-plus" class="step-btn" type="button" aria-label="A+ 放大字體">A+</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>行距</span>
+            <output id="line-height-output" for="line-height-range">1.9</output>
+          </div>
+          <input id="line-height-range" class="range" type="range" min="1.5" max="2.4" step="0.1" value="1.9" aria-label="行距">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label"><span>護眼背景</span></div>
+          <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="閱讀主題">
+            <button type="button" class="theme-swatch is-active" data-theme-value="paper" role="radio" aria-checked="true"><span class="swatch paper"></span>紙張</button>
+            <button type="button" class="theme-swatch" data-theme-value="sepia" role="radio" aria-checked="false"><span class="swatch sepia"></span>暖褐</button>
+            <button type="button" class="theme-swatch" data-theme-value="green" role="radio" aria-checked="false"><span class="swatch green"></span>護眼</button>
+            <button type="button" class="theme-swatch" data-theme-value="night" role="radio" aria-checked="false"><span class="swatch night"></span>夜讀</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label"><span>字體</span></div>
+          <div id="font-family-control" class="segmented" role="radiogroup" aria-label="字體家族">
+            <button type="button" data-family="serif" class="is-active" role="radio" aria-checked="true">宋體</button>
+            <button type="button" data-family="sans" role="radio" aria-checked="false">黑體</button>
+          </div>
+        </div>
+
+        <button id="reset-reader-settings" class="text-btn reset-btn" type="button">恢復預設值</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 筆記面板 ================= -->
+  <div id="notes-root" class="overlay hidden" data-overlay="notes">
+    <div class="scrim" data-close="notes"></div>
+    <section class="sheet notes-sheet" role="dialog" aria-modal="true" aria-labelledby="notes-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-header">
+        <div>
+          <span class="eyebrow">小筆記</span>
+          <h2 id="notes-title">閱讀隨筆</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="notes" aria-label="關閉筆記">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="note-context">
+        <span>目前章節</span>
+        <strong id="note-section-title">—</strong>
+      </div>
+
+      <div class="note-editor">
+        <textarea id="note-input" rows="5" placeholder="在這裡記下一句話、一個想法，或待查的關鍵字…" aria-label="本節筆記"></textarea>
+        <div class="note-save-row">
+          <span id="note-save-status" class="note-save-status">自動儲存於本機</span>
+          <span id="note-char-count" class="note-char-count">0 字</span>
+        </div>
+      </div>
+
+      <div class="notes-list-head">
+        <h3>本書筆記</h3>
+        <span id="notes-count" class="notes-count">0 則</span>
+      </div>
+      <div id="notes-list" class="notes-list"></div>
+
+      <footer class="sheet-footer notes-footer">
+        <button id="export-notes" class="secondary-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          Markdown
+        </button>
+        <button id="export-notes-txt" class="secondary-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          純文字
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ================= 匯入設定 ================= -->
+  <div id="import-root" class="overlay hidden" data-overlay="import">
+    <div class="scrim" data-close="import"></div>
+    <section class="sheet import-sheet" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-header">
+        <div>
+          <span class="eyebrow">匯入電子書</span>
+          <h2 id="import-title">加入書架</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="import" aria-label="取消匯入">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="sheet-body import-body">
+        <div class="file-info">
+          <span class="file-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+          <div class="file-copy">
+            <strong id="import-file-name">—</strong>
+            <span id="import-file-meta">—</span>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">書名</span>
+          <input id="import-book-title" type="text" autocomplete="off" enterkeyhint="done">
+        </label>
+        <label class="field">
+          <span class="field-label">作者（選填）</span>
+          <input id="import-author" type="text" autocomplete="off" enterkeyhint="done">
+        </label>
+
+        <fieldset class="choice-fieldset">
+          <legend class="field-label">若內容為英文</legend>
+          <div id="import-translation-mode" class="choice-grid" role="radiogroup" aria-label="英文內容處理方式">
+            <button type="button" class="choice-card is-active" data-value="zh" role="radio" aria-checked="true">
+              <span class="choice-title">純繁中</span>
+              <span class="choice-desc">翻譯後只顯示中文</span>
+            </button>
+            <button type="button" class="choice-card" data-value="bilingual" role="radio" aria-checked="false">
+              <span class="choice-title">英中對照</span>
+              <span class="choice-desc">保留原文，段落對照</span>
+            </button>
+            <button type="button" class="choice-card" data-value="original" role="radio" aria-checked="false">
+              <span class="choice-title">保留原文</span>
+              <span class="choice-desc">不連網、不翻譯</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="info-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-translate"></use></svg>
+          <p>簡體中文會以 OpenCC 轉成台灣繁體；英文則在閱讀時分段翻譯並快取，同一段落不會重複請求。</p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer split-footer">
+        <button class="secondary-btn" type="button" data-close="import">取消</button>
+        <button id="import-start" class="primary-btn" type="button">開始匯入</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ================= 設定 ================= -->
+  <div id="settings-root" class="overlay hidden" data-overlay="settings">
+    <div class="scrim" data-close="settings"></div>
+    <section class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-header">
+        <div>
+          <span class="eyebrow">設定</span>
+          <h2 id="settings-title">書房偏好</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="settings" aria-label="關閉設定">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="sheet-body settings-body">
+        <button id="settings-install" class="settings-row" type="button">
+          <span class="settings-row-main">
+            <span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#i-install"></use></svg></span>
+            <span><strong>安裝到主畫面</strong><small id="install-state">像 App 一樣全螢幕閱讀</small></span>
+          </span>
+          <span class="settings-chevron">›</span>
+        </button>
+
+        <label class="settings-row settings-select-row">
+          <span class="settings-row-main">
+            <span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#i-translate"></use></svg></span>
+            <span><strong>英文翻譯服務</strong><small>分段請求，結果會快取</small></span>
+          </span>
+          <select id="translation-provider" aria-label="英文翻譯服務">
+            <option value="mymemory">MyMemory</option>
+            <option value="google">Google（備援）</option>
+          </select>
+        </label>
+
+        <div class="settings-row settings-static-row">
+          <span class="settings-row-main">
+            <span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+            <span><strong>本機儲存空間</strong><small id="storage-estimate">計算中…</small></span>
+          </span>
+        </div>
+
+        <button id="clear-translation-cache" class="settings-row" type="button">
+          <span class="settings-row-main">
+            <span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+            <span><strong>清除翻譯快取</strong><small>不會刪除書籍或筆記</small></span>
+          </span>
+          <span class="settings-chevron">›</span>
+        </button>
+
+        <div class="settings-about">
+          <span class="brand-mark small" aria-hidden="true">頁</span>
+          <p><strong>頁間</strong> · 離線閱讀 PWA<br><span id="app-version">v1.1.1</span></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 書本操作 ================= -->
+  <div id="book-action-root" class="overlay hidden" data-overlay="book-action">
+    <div class="scrim" data-close="book-action"></div>
+    <section class="sheet action-sheet" role="dialog" aria-modal="true" aria-labelledby="book-action-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-header compact">
+        <div>
+          <span class="eyebrow">書本操作</span>
+          <h2 id="book-action-title">—</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="book-action" aria-label="關閉">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="action-list">
+        <button id="book-action-open" class="action-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          繼續閱讀
+        </button>
+        <button id="book-action-export" class="action-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          匯出筆記（Markdown）
+        </button>
+        <button id="book-action-export-txt" class="action-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          匯出筆記（純文字）
+        </button>
+        <button id="book-action-delete" class="action-btn danger" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          刪除這本書
+        </button>
+      </div>
+      <footer class="sheet-footer">
+        <button class="secondary-btn" type="button" data-close="book-action">取消</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ================= 確認對話框 ================= -->
+  <div id="confirm-root" class="overlay confirm-overlay hidden" data-overlay="confirm">
+    <div class="scrim" data-close="confirm"></div>
+    <section class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title">確定嗎？</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="secondary-btn" type="button">取消</button>
+        <button id="confirm-ok" class="primary-btn danger-btn" type="button">確定</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 匯入進度 ================= -->
+  <div id="processing-root" class="processing hidden" role="dialog" aria-modal="true" aria-labelledby="processing-title">
+    <div class="processing-card">
+      <div class="processing-orbit" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <svg class="icon"><use href="#i-book"></use></svg>
+      </div>
+      <span class="eyebrow">正在匯入</span>
+      <h2 id="processing-title">準備中…</h2>
+      <p id="processing-detail" class="processing-detail">所有處理都在這台手機上完成。</p>
+      <div class="progress-track large"><span id="processing-bar"></span></div>
+      <div class="processing-meta">
+        <span id="processing-percent">0%</span>
+        <span id="processing-stage">讀取檔案</span>
+      </div>
+      <button id="processing-cancel" class="text-btn" type="button">取消匯入</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">頁間需要 JavaScript 才能在本機解析與閱讀電子書。</div>
+  </noscript>
+
+  <script src="./vendor/pdf.min.js"></script>
+  <script src="./vendor/jszip.min.js"></script>
+  <script src="./vendor/opencc.full.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
